@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taller Músical Polaris | Profesor Edward Rojas Rojas</title>
+  <meta name="description" content="Taller Musical Polaris - Clases de guitarra, canto, piano y violín. Presencial en Lima y virtual. Profesor Edward Rojas Rojas. Mensual S/100." />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --jade:#00b894; --jade-dark:#006b5c; --blue:#0984e3; --glass: rgba(255,255,255,0.12);
+      --accent:#25d366;
+      --text-dark:#0b2530;
+    }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0; font-family:"Poppins",sans-serif; color:#fff;
+      background: linear-gradient(135deg,var(--jade),var(--blue));
+      overflow-x:hidden;
+    }
+
+    /* ===== NAVBAR FIJO Y ANIMADO ===== */
+    .nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 24px; backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.1));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: all .35s ease;
+    }
+    .nav.scrolled { background: rgba(0,0,0,0.55); padding:10px 20px; transform: translateY(0); }
+    .brand { display:flex; align-items:center; gap:12px; cursor:pointer; text-decoration:none; color: #fff;}
+    .brand .logo {
+      width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--jade),var(--blue));
+      display:flex;align-items:center;justify-content:center;font-family:'Great Vibes'; font-size:24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transform-origin:center; animation: logoIntro .8s ease;
+    }
+    @keyframes logoIntro{ from { transform: rotate(-40deg) scale(.6); opacity:0 } to { transform: rotate(0) scale(1); opacity:1; } }
+    .nav-links { display:flex; gap:18px; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:8px; transition:.2s; }
+    .nav-links a:hover{ background: rgba(255,255,255,0.06); transform: translateY(-3px); }
+
+    /* Hamburger mobile */
+    .hamburger { display:none; width:44px; height:44px; align-items:center; justify-content:center; border-radius:10px; cursor:pointer; }
+    .hamburger div { width:22px; height:2px; background:#fff; margin:3px 0; transition:.25s; }
+
+    /* ===== HEADER: VIDEO BACKGROUND + CTA ===== */
+    header{
+      position:relative; padding-top:70px; min-height:560px; display:flex; align-items:center; justify-content:center;
+      text-align:center; overflow:hidden;
+    }
+    /* video background */
+    #bgVideo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; filter:brightness(.55) saturate(1.05); }
+    .header-content{ position:relative; z-index:10; max-width:1100px; padding:40px; }
+    .title { font-family:'Great Vibes', cursive; font-size:64px; letter-spacing:1px; margin:0; text-shadow: 0 6px 30px rgba(0,0,0,0.5); }
+    .subtitle { font-size:20px; margin:10px 0 20px; color:#e6f7f1; }
+    .cta-group { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+    .btn { padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:700; }
+    .btn-primary { background: linear-gradient(90deg,var(--jade),var(--blue)); color:#fff; box-shadow:0 8px 20px rgba(0,0,0,.3); }
+    .btn-ws { background:var(--accent); color:#fff; display:inline-flex; gap:10px; align-items:center; }
+
+    .promo { margin-top:14px; background: rgba(255,255,255,0.06); display:inline-block; padding:8px 16px; border-radius:16px; }
+
+    /* ===== FLOATING NOTES (particles) ===== */
+    .note {
+      position:fixed; font-size:20px; color:rgba(255,255,255,0.8); z-index:5; pointer-events:none;
+      animation: float 10s linear infinite;
+    }
+    @keyframes float{ 0% { transform: translateY(110vh) rotate(0deg) } 100% { transform: translateY(-20vh) rotate(360deg); opacity:0.0 } }
+
+    /* ===== MUSIC PLAYER CONTROL (small) ===== */
+    .music-control { position:fixed; right:18px; bottom:18px; z-index:250; display:flex; gap:8px; align-items:center; }
+    .music-btn { background:rgba(0,0,0,0.5); color:#fff; border-radius:50px; padding:10px 14px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.3); }
+    .music-btn.playing { box-shadow:0 8px 28px rgba(0,0,0,0.45); transform:scale(1.02); }
+
+    /* ===== MAIN: CARDS / PARALLAX ===== */
+    main { position:relative; z-index:1; }
+    .section { padding:80px 20px; max-width:1200px; margin:0 auto; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+
+    /* instrument cards with parallax bg image */
+    .instrument {
+      position:relative; overflow:hidden; border-radius:18px; background:var(--glass); padding:0; box-shadow:0 8px 30px rgba(0,0,0,0.25);
+      transition:transform .35s ease;
+    }
+    .instrument:hover{ transform:translateY(-8px) scale(1.02) }
+    .instrument .imgwrap{ height:200px; overflow:hidden; }
+    .instrument img{ width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform .7s ease; }
+    .instrument:hover img{ transform:scale(1.0) }
+    .instrument .body { padding:18px; text-align:center; color:#012; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); }
+    .instrument h3 { color:var(--jade-dark); margin:6px 0 8px; font-size:20px; }
+    .instrument p { color:#033; font-size:14px; margin:0 0 12px; opacity:.95; }
+
+    /* ===== GALLERY CAROUSEL (simple) ===== */
+    .carousel { position:relative; overflow:hidden; border-radius:14px; background:rgba(255,255,255,0.04); }
+    .carousel-track { display:flex; transition:transform .6s cubic-bezier(.22,.9,.3,1); }
+    .carousel img { width:100%; height:280px; object-fit:cover; flex:0 0 100%; }
+    .carousel-controls{ display:flex; justify-content:center; gap:10px; margin-top:12px; }
+    .dot{ width:10px;height:10px;border-radius:50%; background:rgba(255,255,255,0.25); cursor:pointer;}
+    .dot.active{ background:var(--jade); box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+
+    /* ===== TESTIMONIALS & COUNTERS ===== */
+    .test-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center; }
+    .testimonial{ background:rgba(0,0,0,0.25); padding:24px; border-radius:12px; }
+    .stars{ color:gold; font-size:18px; margin:8px 0; }
+
+    .counters{ display:flex; gap:18px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+    .counter{ background:rgba(255,255,255,0.06); padding:12px 18px; border-radius:10px; min-width:140px; text-align:center; }
+    .counter strong{ display:block; font-size:28px; color:#fff; }
+
+    /* ===== PROFESSOR & INFO ===== */
+    .prof { display:flex; gap:22px; align-items:center; background:rgba(255,255,255,0.03); padding:24px; border-radius:12px; }
+    .prof img{ width:120px;height:120px;border-radius:12px; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+    .prof .txt h3{ margin:0 0 6px; font-size:20px; color:#fff; }
+    .philosophy{ margin-top:12px; color:#eef9f4; opacity:.95; }
+
+    /* ===== CONTACT FORM (sends to WhatsApp) ===== */
+    .form { background:rgba(255,255,255,0.03); padding:20px; border-radius:12px; max-width:520px; margin:0 auto; }
+    .form label{ display:block; font-size:14px; color:#e9f7f1; margin:8px 0 6px; }
+    .form input,.form select,.form textarea{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#fff; outline:none; }
+    .form button{ margin-top:12px; padding:12px 18px; border-radius:40px; border:none; font-weight:700; cursor:pointer; background:var(--accent); color:#002; }
+
+    /* ===== MAP & CERTIFICATE ===== */
+    .map-wrap{ border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.2) }
+    .cert { display:inline-block; padding:10px 14px; background:rgba(255,255,255,0.06); color:#fff; border-radius:8px; text-decoration:none; }
+
+    /* ===== FLOATING WHATSAPP BUTTON & BACK TO TOP ===== */
+    .whats-float{ position:fixed; right:18px; bottom:88px; z-index:260; background:var(--accent); color:#fff; padding:14px 16px; border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; gap:10px; align-items:center; font-weight:700; text-decoration:none;}
+    .back-top{ position:fixed; right:18px; bottom:18px; z-index:260; background:rgba(0,0,0,0.45); color:#fff; padding:12px; border-radius:12px; cursor:pointer; box-shadow:0 8px 25px rgba(0,0,0,.25); }
+
+    /* Responsive */
+    @media(max-width:900px){
+      .test-grid{ grid-template-columns:1fr; }
+      .prof{ flex-direction:column; align-items:center; text-align:center; }
+      .nav-links{ display:none; }
+      .hamburger{ display:flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Polaris">
+      <div class="logo">P</div>
+      <div style="line-height:1;">
+        <div style="font-weight:700">Polaris</div>
+        <div style="font-size:12px; opacity:.9">Taller Musical</div>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#cursos">Cursos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#profesor">Profesor</a>
+      <a href="#contacto" class="btn-primary">Inscríbete</a>
+    </div>
+
+    <div class="hamburger" id="hamb" aria-label="menu">
+      <div></div><div></div><div></div>
+    </div>
+  </nav>
+
+  <!-- HEADER con VIDEO -->
+  <header id="top">
+    <!-- Video: reemplaza por tu propio video si quieres -->
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto">
+      <!-- ejemplo de video público: cambia por tu grabación si tienes -->
+      <source src="https://cdn.coverr.co/videos/coverr-music-classroom-1599?token=eyJhbGciOiJIUzI1NiJ9" type="video/mp4">
+      <!-- si video falla, se mostrará la imagen de backup -->
+    </video>
+
+    <!-- floating notes se crean con JS -->
+    <div class="header-content">
+      <h1 class="title">Taller Músical Polaris</h1>
+      <p class="subtitle">Con el profesor <strong>Edward Rojas Rojas</strong> — Clases de guitarra, canto, piano y violín. Presencial en Lima y virtual. Desde <strong>S/100/mes</strong></p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#cursos">Ver Cursos</a>
+        <a class="btn btn-ws" id="ctaWhats" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward%2C%20quiero%20más%20info%20sobre%20el%20Taller%20Polaris" target="_blank">💬 WhatsApp</a>
+      </div>
+
+      <div class="promo">Primera clase de prueba con 50% de descuento (cupos limitados)</div>
+    </div>
+  </header>
+
+  <!-- MUSIC CONTROL -->
+  <div class="music-control" id="musicCtrl" title="Control de música">
+    <button id="musicBtn" class="music-btn">▶︎</button>
+    <small style="color:#fff; opacity:.9">Música ambiental</small>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- CURSOS / INSTRUMENTOS (parallax background feel) -->
+    <section id="cursos" class="section">
+      <h2 style="text-align:center; font-size:28px; margin-bottom:18px;">Nuestros Cursos</h2>
+
+      <div class="grid">
+        <!-- Guitarra -->
+        <div class="instrument" data-speed="0.3">
+          <div class="imgwrap"><img loading="lazy" src="https://cdn.pixabay.com/photo/2016/11/23/15/47/guitar-1852926_1280.jpg" alt="Clases de guitarra"></div>
+          <div class="body">
+            <h3>Guitarra 🎸</h3>
+            <p>Desde acordes básicos hasta técnicas avanzadas y composición. Modalidad grupal y personalizada.</p>
+            <a class="btn btn-ws" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward!%20Me%20interesa%20Guitarra" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+
+        <!-- Canto -->
+        <div class="instrument" data-speed="0.5">
+          <div class="imgwrap"><img loading="lazy" src="https://cdn.pixabay.com/photo/2017/02/17/15/39/singer-2071229_1280.jpg" alt="Clases de canto"></div>
+          <div class="body">
+            <h3>Canto 🎤</h3>
+            <p>Técnica vocal, respiración, interpretación y entrenamiento de audiciones.</p>
+            <a class="btn btn-ws" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward!%20Me%20interesa%20Canto" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+
+        <!-- Piano -->
+        <div class="instrument" data-speed="0.25">
+          <div class="imgwrap"><img loading="lazy" src="https://cdn.pixabay.com/photo/2015/08/25/03/50/piano-906203_1280.jpg" alt="Clases de piano"></div>
+          <div class="body">
+            <h3>Piano 🎹</h3>
+            <p>Armonía, lectura, acompañamiento y repertorio clásico y moderno.</p>
+            <a class="btn btn-ws" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward!%20Me%20interesa%20Piano" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+
+        <!-- Violín -->
+        <div class="instrument" data-speed="0.4">
+          <div class="imgwrap"><img loading="lazy" src="https://cdn.pixabay.com/photo/2016/03/27/22/16/violin-1283825_1280.jpg" alt="Clases de violín"></div>
+          <div class="body">
+            <h3>Violín 🎻</h3>
+            <p>Técnica, postura y repertorio. Desde iniciación hasta nivel intermedio.</p>
+            <a class="btn btn-ws" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward!%20Me%20interesa%20Violín" target="_blank">Inscribirme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY CAROUSEL -->
+    <section id="galeria" class="section">
+      <h2 style="text-align:center; font-size:28px; margin-bottom:18px;">Galería & Videos</h2>
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=60" alt="Clase en Polaris">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1200&q=60" alt="Alumnos tocando">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511376777868-611b54f68947?auto=format&fit=crop&w=1200&q=60" alt="Ensayo">
+        </div>
+      </div>
+      <div class="carousel-controls" style="margin-top:8px;">
+        <div class="dot active" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+      </div>
+
+      <!-- small video clips -->
+      <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; justify-content:center;">
+        <video loading="lazy" width="320" height="180" controls muted playsinline>
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Tu navegador no soporta video.
+        </video>
+        <video loading="lazy" width="320" height="180" controls muted playsinline>
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS + CONTADORES -->
+    <section id="testimonios" class="section">
+      <h2 style="text-align:center; font-size:28px; margin-bottom:10px;">Testimonios & Resultados</h2>
+      <div class="test-grid">
+        <div>
+          <div class="testimonial">
+            <p>“Excelente profesor, aprendí mis primeras canciones en 3 semanas.”</p>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:8px; font-weight:700;">— Carla M.</p>
+          </div>
+
+          <div class="testimonial" style="margin-top:14px;">
+            <p>“Clases claras y motivadoras. ¡Recomendado!”</p>
+            <div class="stars">★★★★★</div>
+            <p style="margin-top:8px; font-weight:700;">— Luis A.</p>
+          </div>
+        </div>
+
+        <div>
+          <div style="text-align:center;">
+            <div class="counters">
+              <div class="counter"><strong id="c1">0</strong><small>Alumnos activos</small></div>
+              <div class="counter"><strong id="c2">0</strong><small>Clases impartidas</small></div>
+              <div class="counter"><strong id="c3">0</strong><small>Años de experiencia</small></div>
+            </div>
+            <p style="margin-top:18px; color:#eef9f4;">Resultados medibles con método personalizado y seguimiento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESOR Y FILOSOFÍA -->
+    <section id="profesor" class="section">
+      <div class="prof">
+        <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/4333/4333609.png" alt="Profesor Edward Rojas">
+        <div class="txt">
+          <h3>Profesor Edward Rojas Rojas</h3>
+          <p style="margin:6px 0 0;">Instructor con 10+ años enseñando guitarra, canto, piano y violín. Método práctico y motivador, adaptado a cada estudiante.</p>
+          <p class="philosophy">Filosofía: aprender con práctica, paciencia y alegría — técnica + creatividad.</p>
+          <div style="margin-top:10px;">
+            <a class="cert" href="#" download="Certificado_Polaris.pdf">📄 Descargar certificado de alumno (ejemplo)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO FORM + MAPA -->
+    <section id="contacto" class="section" style="padding-bottom:40px;">
+      <h2 style="text-align:center; font-size:28px; margin-bottom:18px;">Inscripción rápida</h2>
+
+      <div style="display:grid; grid-template-columns:1fr 420px; gap:20px; align-items:start;">
+        <!-- form that builds a WhatsApp message -->
+        <div>
+          <form id="leadForm" class="form" onsubmit="leadSubmit(event)">
+            <label for="name">Nombre</label>
+            <input id="name" required placeholder="Tu nombre" />
+            <label for="phone">Teléfono</label>
+            <input id="phone" placeholder="Opcional (ej: 959xxxxxx)" />
+            <label for="course">Instrumento</label>
+            <select id="course">
+              <option>Guitarra</option><option>Canto</option><option>Piano</option><option>Violín</option><option>Otro</option>
+            </select>
+            <label for="schedule">Modalidad / Horario</label>
+            <select id="schedule">
+              <option>Presencial - Mañana</option><option>Presencial - Tarde</option><option>Virtual - Sábados</option>
+            </select>
+            <label for="msg">Mensaje (opcional)</label>
+            <textarea id="msg" rows="3" placeholder="¿Cómo podemos ayudarte?"></textarea>
+            <button type="submit">Enviar a WhatsApp</button>
+          </form>
+
+          <div style="margin-top:12px; color:#eef9f4;">O pulsa aquí: <a class="btn-ws" href="https://wa.me/51953790430" target="_blank">💬 WhatsApp directo</a></div>
+        </div>
+
+        <!-- map & details -->
+        <div>
+          <div class="map-wrap">
+            <!-- Google Maps embed: reemplaza el src con tu ubicación si deseas -->
+            <iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.0000000000!2d-76.0000000000!3d-12.0000000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDAwJzAwLjAiUyA3NsKwMDAnMDAuMCJX!5e0!3m2!1ses-419!2spe!4v1600000000000" width="100%" height="320" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+          </div>
+          <div style="margin-top:12px; color:#eef9f4;">
+            <p><strong>Horario:</strong> Lun-Vie 9:00-20:00 • Sáb 10:00-16:00</p>
+            <p><strong>Precio:</strong> S/100 mensual (preguntar por promociones)</p>
+            <p><strong>Contacto:</strong> <a style="color:#eafff5" href="tel:+51953790430">+51 953 790 430</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="padding:28px 20px; text-align:center;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div style="display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;">
+        <div style="font-weight:700;">© 2025 Taller Musical Polaris</div>
+        <div style="opacity:.9;">Profesor Edward Rojas Rojas</div>
+        <a class="cert" href="#" download="Ficha_Polaris.pdf">Ficha informativa (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="whats-float" href="https://wa.me/51953790430?text=Hola%20Profe%20Edward!%20Quiero%20informaci%C3%B3n" target="_blank">💬 Inscríbete</a>
+
+  <!-- BACK TO TOP -->
+  <div class="back-top" id="backTop" title="Volver arriba">↑</div>
+
+  <!-- MUSIC ELEMENT (hidden) -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a6f1cb8a7.mp3?filename=peaceful-guitar-11287.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <!-- SCRIPTS: comportamiento, animaciones, parallax, carousel, counters, popup -->
+  <script>
+    /* ===== NAV scroll behavior ===== */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', ()=> {
+      if(window.scrollY > 60) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+    });
+
+    /* ===== Mobile menu toggle simple (for small screens) ===== */
+    const hamb = document.getElementById('hamb');
+    const navLinksEl = document.getElementById('navLinks');
+    hamb.addEventListener('click', ()=> {
+      if(navLinksEl.style.display === 'flex') navLinksEl.style.display = ''; else navLinksEl.style.display = 'flex';
+    });
+
+    /* ===== Floating notes (random positions + animation delay) ===== */
+    (function createNotes(){
+      const notes = ['♪','♫','♩','♬','♭','♯'];
+      for(let i=0;i<14;i++){
+        const el = document.createElement('div');
+        el.className = 'note';
+        el.textContent = notes[Math.floor(Math.random()*notes.length)];
+        el.style.left = (Math.random()*95)+'vw';
+        el.style.top = (80 + Math.random()*40)+'vh';
+        el.style.fontSize = (14 + Math.random()*28)+'px';
+        el.style.animationDelay = (Math.random()*8)+'s';
+        document.body.appendChild(el);
+      }
+    })();
+
+    /* ===== Parallax effect on instrument images (simple) ===== */
+    const instruments = document.querySelectorAll('.instrument');
+    window.addEventListener('scroll', ()=> {
+      instruments.forEach(el=>{
+        const speed = parseFloat(el.dataset.speed || 0.3);
+        const rect = el.getBoundingClientRect();
+        const offset = (window.innerHeight - rect.top) * speed;
+        const img = el.querySelector('img');
+        if(img) img.style.transform = `translateY(${offset*0.06}px) scale(1.0)`;
+      });
+    });
+
+    /* ===== Carousel simple ===== */
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.dot');
+    let slideIndex = 0;
+    function updateCarousel(idx){
+      const width = track.clientWidth;
+      track.style.transform = `translateX(-${idx * width}px)`;
+      dots.forEach(d=>d.classList.remove('active')); dots[idx].classList.add('active');
+    }
+    let autoSlide = setInterval(()=> { slideIndex = (slideIndex+1)%dots.length; updateCarousel(slideIndex); }, 4500);
+    // responsive recompute on resize
+    window.addEventListener('resize', ()=> updateCarousel(slideIndex));
+    dots.forEach(d=> d.addEventListener('click', ()=> { slideIndex = +d.dataset.index; updateCarousel(slideIndex); clearInterval(autoSlide); autoSlide = setInterval(()=> { slideIndex = (slideIndex+1)%dots.length; updateCarousel(slideIndex); }, 4500); }));
+
+    /* ===== Counters animation ===== */
+    function animateCounter(id, to, duration=1400){
+      const el = document.getElementById(id);
+      let start = 0, t0 = null;
+      function step(ts){
+        if(!t0) t0=ts;
+        const progress = Math.min((ts-t0)/duration,1);
+        el.textContent = Math.floor(progress*to + start);
+        if(progress<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    // start counters when in view
+    let countersStarted = false;
+    window.addEventListener('scroll', function startCounters(){
+      const rect = document.getElementById('testimonios').getBoundingClientRect();
+      if(!countersStarted && rect.top < window.innerHeight){
+        animateCounter('c1', 120); animateCounter('c2', 720); animateCounter('c3', 10);
+        countersStarted = true;
+        window.removeEventListener('scroll', startCounters);
+      }
+    });
+
+    /* ===== Contact form -> opens WhatsApp with prefilled message ===== */
+    function leadSubmit(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value || 'Interesado');
+      const phone = encodeURIComponent(document.getElementById('phone').value || '');
+      const course = encodeURIComponent(document.getElementById('course').value);
+      const schedule = encodeURIComponent(document.getElementById('schedule').value);
+      const msg = encodeURIComponent(document.getElementById('msg').value || '');
+      const text = `Hola%20Profesor%20Edward,%20mi%20nombre%20es%20${name}.%20Interesado%20en%20${course}.%20Modalidad:%20${schedule}.%20Tel:%20${phone}.%20Mensaje:%20${msg}`;
+      const url = `https://wa.me/51953790430?text=${text}`;
+      window.open(url,'_blank');
+    }
+
+    /* ===== Back to top button ===== */
+    const backTop = document.getElementById('backTop');
+    backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    /* ===== Music control logic (play/pause) ===== */
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+    // try auto-play; will likely be blocked — show play icon
+    audio.volume = 0.35;
+    musicBtn.addEventListener('click', ()=>{
+      if(!playing){ audio.play().catch(()=>{}); musicBtn.textContent='⏸'; musicBtn.classList.add('playing'); playing=true; }
+      else { audio.pause(); musicBtn.textContent='▶︎'; musicBtn.classList.remove('playing'); playing=false; }
+    });
+
+    /* ===== popup welcome promo (simple) ===== */
+    setTimeout(()=> {
+      if(!localStorage.getItem('seenPromo')){
+        const promo = document.createElement('div');
+        promo.style.position='fixed'; promo.style.left='50%'; promo.style.top='50%'; promo.style.transform='translate(-50%,-50%)';
+        promo.style.zIndex=9999; promo.style.padding='22px'; promo.style.borderRadius='14px';
+        promo.style.background='linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))';
+        promo.style.boxShadow='0 20px 60px rgba(0,0,0,0.5)'; promo.style.textAlign='center';
+        promo.innerHTML = `<h3 style="margin:0 0 8px;">Promoción: Primera clase con 50% OFF</h3>
+                          <p style="margin:0 0 12px;">Reserva tu cupo hoy. Promoción válida para los 10 primeros inscritos.</p>
+                          <div style="display:flex; gap:8px; justify-content:center;">
+                            <a class="btn-ws" href="https://wa.me/51953790430?text=Hola%20Profe!%20Quiero%20la%20promoci%C3%B3n%20de%20la%20primera%20clase" target="_blank" style="padding:10px 16px;">Reservar</a>
+                            <button id="closePromo" style="padding:10px 16px; border-radius:8px; background:rgba(0,0,0,0.5); color:#fff; border:none;">Cerrar</button>
+                          </div>`;
+        document.body.appendChild(promo);
+        document.getElementById('closePromo').addEventListener('click', ()=> { promo.remove(); localStorage.setItem('seenPromo','1'); });
+      }
+    }, 1800);
+
+    /* ===== Custom cursor particle (follow) ===== */
+    const cursor = document.createElement('div');
+    cursor.style.position='fixed'; cursor.style.zIndex=99999; cursor.style.pointerEvents='none';
+    cursor.style.fontSize='18px'; cursor.style.transform='translate(-50%,-50%)'; cursor.style.opacity='0.9';
+    cursor.textContent='♪';
+    document.body.appendChild(cursor);
+    window.addEventListener('mousemove', (e)=> { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+
+    /* ===== Lazy fallback for video if cross-origin blocked: set poster and pause ===== */
+    const bgVideo = document.getElementById('bgVideo');
+    bgVideo.addEventListener('error', ()=> {
+      bgVideo.style.display='none';
+      document.querySelector('header').style.backgroundImage = "url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=60')";
+      document.querySelector('header').style.backgroundSize='cover';
+    });
+
+    /* ===== Accessibility: keyboard Esc closes promo (if present) ===== */
+    window.addEventListener('keydown', (e)=> { if(e.key==='Escape'){ const p = document.querySelector('[id^=closePromo]'); if(p) p.click(); } });
+
+    /* ===== Simple lazy-load of heavy images (already used loading=lazy) and SEO basics done above ===== */
+
+    /* ===== Analytics / Pixel placeholders (add your own) ===== */
+    /* Example: window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config','G-XXXX'); */
+
+    /* ===== Initial carousel sizing ===== */
+    setTimeout(()=> { updateCarouselOnLoad(); }, 300);
+    function updateCarouselOnLoad(){ slideIndex = 0; updateCarousel(slideIndex); }
+
+    /* handle window resize for carousel slides (maintain functionality) */
+    function updateCarousel(idx){
+      const track = document.getElementById('carouselTrack');
+      const width = document.querySelector('.carousel').clientWidth;
+      track.style.transform = `translateX(-${idx * width}px)`;
+      document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===idx));
+    }
+
+    /* adjust on resize */
+    window.addEventListener('resize', ()=> updateCarousel(slideIndex));
+  </script>
+  
+</body <!-- 🌙 BOTÓN PARA CAMBIAR MODO -->
+<button id="modeToggle" class="toggle-mode">🎵</button>
+
+<script>
+  const toggleBtn = document.getElementById('modeToggle');
+  const body = document.body;
+
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('day-mode');
+    
+    // Animación del ícono
+    toggleBtn.classList.add('rotate');
+    setTimeout(() => toggleBtn.classList.remove('rotate'), 600);
+  });
+</script>
+
+<style>
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.rotate {
+  animation: rotate 0.6s ease-in-out;
+}
+</style>
+>
+</html>

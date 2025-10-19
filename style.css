@@ -1,0 +1,288 @@
+/* =====================================================
+   EFECTOS Y DISEÑOS AVANZADOS PARA TALLER MUSICAL POLARIS
+   By: Edward Rojas & GPT-5 (Diseño Profesional)
+===================================================== */
+
+/* Colores base */
+:root {
+  --verde-jade: #00a676;
+  --verde-oscuro: #006b55;
+  --oro: #ffd700;
+  --oro-suave: #ffcc66;
+  --turquesa-luz: #33ffcc;
+  --negro-suave: #1a1a1a;
+  --gris-claro: #d9d9d9;
+  --blanco: #fff;
+}
+
+/* -----------------------------------------------------
+   EFECTO DE SCROLL (aparición al bajar)
+----------------------------------------------------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+}
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------
+   FONDOS ANIMADOS Y DEGRADADOS
+----------------------------------------------------- */
+body {
+  background: linear-gradient(135deg, var(--negro-suave), #2b2b2b);
+  color: var(--gris-claro);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(120deg, rgba(0, 166, 118, 0.4), rgba(255, 215, 0, 0.1));
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+/* -----------------------------------------------------
+   ANIMACIONES CLAVE
+----------------------------------------------------- */
+@keyframes fadeUp {0%{opacity:0;transform:translateY(40px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown {0%{opacity:0;transform:translateY(-40px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft {0%{opacity:0;transform:translateX(-40px);}100%{opacity:1;transform:translateX(0);}}
+@keyframes fadeRight {0%{opacity:0;transform:translateX(40px);}100%{opacity:1;transform:translateX(0);}}
+@keyframes pulseGlow {0%,100%{box-shadow:0 0 10px var(--oro);}50%{box-shadow:0 0 30px var(--turquesa-luz);}}
+@keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+@keyframes shimmer {0%{background-position:-200px 0;}100%{background-position:200px 0;}}
+@keyframes rotateIn {0%{opacity:0;transform:rotate(-15deg) scale(0.8);}100%{opacity:1;transform:rotate(0) scale(1);}}
+@keyframes glowText {0%,100%{text-shadow:0 0 10px var(--oro);}50%{text-shadow:0 0 25px var(--turquesa-luz);}}
+@keyframes bgShift {0%,100%{background:linear-gradient(120deg,var(--verde-jade),var(--oro-suave));}50%{background:linear-gradient(120deg,var(--turquesa-luz),#ff9900);}}
+@keyframes slideGlow {0%,100%{transform:translateX(0);}50%{transform:translateX(5px);filter:drop-shadow(0 0 10px var(--oro));}}
+@keyframes bounceIn {0%{transform:scale(0.8);opacity:0;}60%{transform:scale(1.1);opacity:1;}100%{transform:scale(1);}}
+@keyframes neonPulse {0%,100%{text-shadow:0 0 10px var(--oro);}50%{text-shadow:0 0 30px var(--turquesa-luz);}}
+@keyframes gradientRotate {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* -----------------------------------------------------
+   TIPOGRAFÍA Y TÍTULOS
+----------------------------------------------------- */
+h1, h2, h3 {
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--oro);
+  animation: fadeUp 1s ease forwards, glowText 3s infinite alternate;
+}
+p {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1rem;
+  color: var(--gris-claro);
+  line-height: 1.8;
+}
+
+/* -----------------------------------------------------
+   BOTONES
+----------------------------------------------------- */
+button, .btn {
+  background: linear-gradient(90deg, var(--verde-jade), var(--turquesa-luz));
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0,255,204,0.3);
+  animation: pulseGlow 4s infinite alternate;
+}
+button:hover, .btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, var(--oro-suave), var(--turquesa-luz));
+}
+
+/* -----------------------------------------------------
+   PROMOCIÓN DESTACADA
+----------------------------------------------------- */
+.promo {
+  background: linear-gradient(90deg, #ffcc00, #ff8800, var(--verde-jade));
+  color: #1a1a1a;
+  font-weight: 700;
+  text-align: center;
+  padding: 1.2rem;
+  border-radius: 14px;
+  margin: 25px auto;
+  width: 85%;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+  animation: bgShift 6s infinite alternate, float 4s ease-in-out infinite;
+}
+
+/* -----------------------------------------------------
+   CURSOS Y TARJETAS
+----------------------------------------------------- */
+.curso-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  backdrop-filter: blur(6px);
+  animation: bounceIn 1.2s ease forwards;
+}
+.curso-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--turquesa-luz);
+}
+
+/* -----------------------------------------------------
+   EFECTO DE IMÁGENES
+----------------------------------------------------- */
+img {
+  border-radius: 15px;
+  transition: all 0.5s ease;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+img:hover {
+  transform: scale(1.07) rotate(1deg);
+  box-shadow: 0 0 30px var(--oro-suave);
+  filter: brightness(1.1);
+}
+
+/* -----------------------------------------------------
+   ANIMACIÓN DE NOTAS DORADAS FLOTANTES
+----------------------------------------------------- */
+@keyframes floatNotes {
+  0% {transform: translateY(100vh) rotate(0deg);opacity: 0.7;}
+  50% {opacity: 1;}
+  100% {transform: translateY(-10vh) rotate(360deg);opacity: 0;}
+}
+.note {
+  position: fixed;
+  bottom: -50px;
+  font-size: 2rem;
+  color: gold;
+  opacity: 0.8;
+  animation: floatNotes 8s linear infinite, glowText 4s infinite alternate;
+  z-index: 999;
+}
+.note:nth-child(2){left:20%;animation-duration:9s;}
+.note:nth-child(3){left:50%;animation-duration:10s;}
+.note:nth-child(4){left:70%;animation-duration:11s;}
+.note:nth-child(5){left:90%;animation-duration:12s;}
+
+/* -----------------------------------------------------
+   TESTIMONIOS
+----------------------------------------------------- */
+.testimonio {
+  background: rgba(0,0,0,0.6);
+  border-left: 4px solid var(--verde-jade);
+  padding: 20px;
+  border-radius: 12px;
+  animation: fadeLeft 1s ease forwards;
+  box-shadow: 0 0 20px rgba(0,255,204,0.3);
+}
+
+/* -----------------------------------------------------
+   FOOTER Y MÚSICA
+----------------------------------------------------- */
+.music-player {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 50px;
+  padding: 10px 20px;
+  animation: slideGlow 3s infinite;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+.whatsapp-float {
+  background: #25D366;
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  right: 40px;
+  border-radius: 50%;
+  text-align: center;
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 0 20px rgba(0,255,100,0.6);
+  animation: pulseGlow 2s infinite alternate;
+}
+/* =====================================================
+   🌙 MODO NOCTURNO Y MODO DÍA INTERACTIVO
+===================================================== */
+
+/* Botón flotante */
+.toggle-mode {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  background: linear-gradient(120deg, var(--oro), var(--verde-jade));
+  color: #000;
+  font-size: 1.8rem;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+  transition: all 0.4s ease;
+  animation: pulseGlow 4s infinite alternate;
+  z-index: 1000;
+}
+
+.toggle-mode:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 0 25px var(--turquesa-luz);
+}
+
+/* Modo Día */
+body.day-mode {
+  background: linear-gradient(135deg, #f0f8f5, #ffffff);
+  color: #222;
+}
+
+body.day-mode h1, 
+body.day-mode h2, 
+body.day-mode h3 {
+  color: var(--verde-oscuro);
+  text-shadow: 0 0 5px var(--oro-suave);
+}
+
+body.day-mode p {
+  color: #333;
+}
+
+body.day-mode .curso-card {
+  background: rgba(255,255,255,0.8);
+  color: #000;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+
+body.day-mode button, 
+body.day-mode .btn {
+  background: linear-gradient(90deg, var(--oro-suave), var(--verde-jade));
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.4);
+}
+
+body.day-mode .promo {
+  background: linear-gradient(90deg, var(--verde-jade), var(--oro-suave));
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.7);
+}
+
+body.day-mode .music-player {
+  background: rgba(255, 255, 255, 0.6);
+  color: #000;
+}
+
+body.day-mode .note {
+  color: var(--oro);
+}
